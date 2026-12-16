@@ -48,6 +48,12 @@ templates_path = ["_templates"]
 # This pattern also affects html_static_path and html_extra_path.
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
+# Names only imported under ``TYPE_CHECKING`` can't be evaluated by autodoc, which then
+# leaves all annotations of that object as (ambiguous) strings.
+autodoc_type_aliases = {
+    "Incomplete": "_typeshed.Incomplete",
+}
+
 
 # -- Options for HTML output -------------------------------------------------
 
