@@ -11,9 +11,7 @@ else:
 
 
 class RefreshTokenMixin(Protocol):
-    def request(
-        self, method: str | bytes, url: str | bytes, *args, **kwargs
-    ) -> Response:
+    def request(self, method: str, url: str | bytes, *args, **kwargs) -> Response:
         from .client import ZGWAuth  # circular import
 
         response = super().request(method, url, *args, **kwargs)

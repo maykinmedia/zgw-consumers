@@ -1,12 +1,14 @@
+from __future__ import annotations
+
 import logging
 import time
 from dataclasses import dataclass
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, TypeVar
 
 from django.core.cache import cache
 
 import jwt
-from ape_pie import APIClient
+from ape_pie import APIClient, RequestKwargs
 from requests.auth import AuthBase
 from requests.models import PreparedRequest
 
@@ -15,6 +17,9 @@ from zgw_consumers.models import Service
 
 from .constants import OAuth2TokenAuthMethods
 from .nlx import NLXClient
+
+if TYPE_CHECKING:
+    from _typeshed import Incomplete
 
 logger = logging.getLogger(__name__)
 
@@ -46,8 +51,8 @@ class ServiceConfigAdapter:
     def get_client_base_url(self) -> str:
         return self.service.api_root
 
-    def get_client_session_kwargs(self) -> dict[str, Any]:
-        kwargs = {}
+    def get_client_session_kwargs(self) -> RequestKwargs:
+        kwargs: RequestKwargs = {}
 
         # mTLS: verify server certificate if configured
         if server_cert := self.service.server_certificate:
@@ -137,7 +142,7 @@ class OAuth2Auth(AuthBase):
 
     service: Service
 
-    _token: dict[str, Any] | None = None
+    _token: dict[str, Incomplete] | None = None
 
     def __post_init__(self) -> None:
         self._fetch_token()
